@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KGChatBot - Python, C, C++ & DB Interview Prep</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- PrismJS for Syntax Highlighting -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="dark-theme">
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-container">
+          <div class="logo-icon">KG</div>
+          <span class="logo-text">KG<span class="highlight">ChatBot</span></span>
+        </div>
+        <p class="tagline">Interview Prep Platform</p>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" data-tab="dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-btn" data-tab="chatbot">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
+          KGChatBot
+        </button>
+        <button class="nav-btn" data-tab="quiz">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+          Quick Quizzes
+        </button>
+        <button class="nav-btn" data-tab="study-hub">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 11.55C9.64 9.35 6.48 8 3 8v11c3.48 0 6.64 1.35 9 3.55 2.36-2.2 5.52-3.55 9-3.55V8c-3.48 0-6.64 1.35-9 3.55zM12 2c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3z"/></svg>
+          Study Hub
+        </button>
+        <button class="nav-btn" data-tab="settings">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+          Settings
+        </button>
+      </nav>
+      
+      <!-- API status card in sidebar -->
+      <div class="sidebar-status-card">
+        <div class="status-indicator">
+          <span class="status-dot" id="api-status-dot"></span>
+          <span class="status-text" id="api-status-text">Gemini AI Offline</span>
+        </div>
+        <p class="status-desc">Provide API Key in settings to enable full Gemini AI mock interviews.</p>
+      </div>
+    </aside>
+    
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Header -->
+      <header class="app-header">
+        <div class="header-search">
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <div class="header-actions">
+          <div class="profile-info">
+            <span class="profile-level" id="profile-level">Lvl 1 Beginner</span>
+            <span class="profile-xp" id="profile-xp">XP: 0/1000</span>
+          </div>
+          <div class="xp-bar-container">
+            <div class="xp-bar-fill" id="xp-bar-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+      </header>
+      
+      <!-- Tab Contents -->
+      <div class="tab-viewport">
+        
+        <!-- DASHBOARD VIEW -->
+        <section id="tab-dashboard" class="tab-content active">
+          <div class="dashboard-grid">
+            
+            <!-- Welcome Banner -->
+            <div class="dash-card welcome-banner">
+              <div class="welcome-text">
+                <h2>Ready to Ace Your Technical Interviews?</h2>
+                <p>KGChatBot simulates real interview pressure, tests syntax, evaluates coding solutions, and maps out your strengths and weaknesses.</p>
+                <button class="action-btn start-prep-btn" onclick="app.switchTab('chatbot')">Launch KGChatBot</button>
+              </div>
+              <div class="welcome-graphics">
+                <!-- Inline dynamic SVG representing tech prep -->
+                <svg viewBox="0 0 200 200" width="160" height="160">
+                  <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(0, 242, 254, 0.2)" stroke-width="4"/>
+                  <polygon points="100,40 150,140 50,140" fill="none" stroke="rgba(79, 172, 254, 0.4)" stroke-width="3"/>
+                  <circle cx="100" cy="40" r="10" fill="#00f2fe" />
+                  <circle cx="150" cy="140" r="10" fill="#4facfe" />
+                  <circle cx="50" cy="140" r="10" fill="#a18cd1" />
+                  <line x1="100" y1="40" x2="100" y2="100" stroke="#00f2fe" stroke-dasharray="5 5" stroke-width="2"/>
+                  <line x1="150" y1="140" x2="100" y2="100" stroke="#4facfe" stroke-dasharray="5 5" stroke-width="2"/>
+                  <line x1="50" y1="140" x2="100" y2="100" stroke="#a18cd1" stroke-dasharray="5 5" stroke-width="2"/>
+                  <circle cx="100" cy="100" r="25" fill="#1e1b4b" stroke="#3b82f6" stroke-width="2"/>
+                  <text x="100" y="105" font-family="Outfit" font-size="12" fill="#fff" text-anchor="middle" font-weight="bold">AI</text>
+                </svg>
+              </div>
+            </div>
+            
+            <!-- Quick Stats Row -->
+            <div class="stats-row">
+              <div class="dash-card stat-card">
+                <div class="stat-icon icon-python">Py</div>
+                <div class="stat-content">
+                  <span class="stat-label">Python Score</span>
+                  <span class="stat-value" id="stat-py-score">0%</span>
+                  <span class="stat-subtext" id="stat-py-answered">0 Answered</span>
+                </div>
+              </div>
+              <div class="dash-card stat-card">
+                <div class="stat-icon icon-c">C</div>
+                <div class="stat-content">
+                  <span class="stat-label">C Score</span>
+                  <span class="stat-value" id="stat-c-score">0%</span>
+                  <span class="stat-subtext" id="stat-c-answered">0 Answered</span>
+                </div>
+              </div>
+              <div class="dash-card stat-card">
+                <div class="stat-icon icon-cpp">C++</div>
+                <div class="stat-content">
+                  <span class="stat-label">C++ Score</span>
+                  <span class="stat-value" id="stat-cpp-score">0%</span>
+                  <span class="stat-subtext" id="stat-cpp-answered">0 Answered</span>
+                </div>
+              </div>
+              <div class="dash-card stat-card">
+                <div class="stat-icon icon-db">DB</div>
+                <div class="stat-content">
+                  <span class="stat-label">Database Score</span>
+                  <span class="stat-value" id="stat-db-score">0%</span>
+                  <span class="stat-subtext" id="stat-db-answered">0 Answered</span>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Progress Breakdown & Charts -->
+            <div class="dash-card progress-breakdown-card">
+              <h3>Overall Mastery</h3>
+              <div class="mastery-grid">
+                <div class="mastery-item">
+                  <div class="mastery-meta">
+                    <span>Python Preparation</span>
+                    <span id="py-mastery-text">0%</span>
+                  </div>
+                  <div class="mastery-bar"><div class="mastery-fill bg-py" id="py-mastery-bar" style="width: 0%;"></div></div>
+                </div>
+                <div class="mastery-item">
+                  <div class="mastery-meta">
+                    <span>C Concepts</span>
+                    <span id="c-mastery-text">0%</span>
+                  </div>
+                  <div class="mastery-bar"><div class="mastery-fill bg-c" id="c-mastery-bar" style="width: 0%;"></div></div>
+                </div>
+                <div class="mastery-item">
+                  <div class="mastery-meta">
+                    <span>C++ OOP & STL</span>
+                    <span id="cpp-mastery-text">0%</span>
+                  </div>
+                  <div class="mastery-bar"><div class="mastery-fill bg-cpp" id="cpp-mastery-bar" style="width: 0%;"></div></div>
+                </div>
+                <div class="mastery-item">
+                  <div class="mastery-meta">
+                    <span>Database & SQL</span>
+                    <span id="db-mastery-text">0%</span>
+                  </div>
+                  <div class="mastery-bar"><div class="mastery-fill bg-db" id="db-mastery-bar" style="width: 0%;"></div></div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Mock Test History -->
+            <div class="dash-card history-card">
+              <h3>Mock Interview History</h3>
+              <div class="history-list" id="history-list">
+                <div class="no-history-state">
+                  <p>No interviews completed yet. Start your first session with KGChatBot!</p>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </section>
+        
+        <!-- CHATBOT VIEW (KGChatBot) -->
+        <section id="tab-chatbot" class="tab-content">
+          <div class="chatbot-container">
+            
+            <!-- Control Header for Chat/Interview -->
+            <div class="chat-config-bar">
+              <div class="config-select-group">
+                <div class="input-field-group">
+                  <label for="chat-category">Category</label>
+                  <select id="chat-category">
+                    <option value="python">Python Development</option>
+                    <option value="c">C Programming</option>
+                    <option value="cpp">C++ (OOP & STL)</option>
+                    <option value="database">Database (SQL & Systems)</option>
+                  </select>
+                </div>
+                
+                <div class="input-field-group">
+                  <label for="chat-difficulty">Difficulty</label>
+                  <select id="chat-difficulty">
+                    <option value="easy">Easy (Conceptual)</option>
+                    <option value="medium" selected>Medium (Intermediate & Coding)</option>
+                    <option value="hard">Hard (Advanced & Architectural)</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="config-actions">
+                <button class="primary-btn pulse-glow" id="start-interview-btn">Start Mock Interview</button>
+                <button class="secondary-btn" id="ask-general-btn">Quick Q&A Chat</button>
+              </div>
+            </div>
+            
+            <!-- Chat Window -->
+            <div class="chat-viewport">
+              <div class="chat-messages" id="chat-messages">
+                <div class="bot-message message animated-slide-in">
+                  <div class="avatar">KG</div>
+                  <div class="message-bubble">
+                    <p>Welcome! I am <strong>KGChatBot</strong>, your virtual technical interviewer. How would you like to prepare today?</p>
+                    <ul>
+                      <li>Click <strong>Start Mock Interview</strong> above to begin a timed, evaluated session.</li>
+                      <li>Click <strong>Quick Q&A Chat</strong> to ask me specific syntax, programming, or database architecture questions directly!</li>
+                    </ul>
+                    <p class="gemini-badge-note">💡 Toggle <strong>AI Mode</strong> in settings with a Gemini API Key to experience conversational, deep-dive adaptive interviews!</p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Typing/AI processing loader -->
+              <div class="typing-indicator" id="chat-typing-indicator" style="display: none;">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            
+            <!-- Interactive Input Drawer -->
+            <div class="chat-input-drawer">
+              <!-- Code input area (can be expanded) -->
+              <div class="code-editor-expansion" id="code-editor-expansion" style="display: none;">
+                <div class="editor-header">
+                  <span>Code Workspace (Optional)</span>
+                  <button class="close-editor-btn" id="close-editor-btn">&times;</button>
+                </div>
+                <textarea id="code-textarea" placeholder="// Write or paste your code snippet here..." spellcheck="false"></textarea>
+              </div>
+              
+              <!-- Buttons above main input box -->
+              <div class="drawer-actions-row">
+                <button class="drawer-action-btn" id="toggle-code-btn">
+                  <svg class="action-icon" viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+                  <span>Toggle Code Workspace</span>
+                </button>
+                <button class="drawer-action-btn" id="hint-btn" disabled>
+                  <svg class="action-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16h-2v-2h2v2zm0-4h-2V7h2v7z"/></svg>
+                  <span>Get Hint</span>
+                </button>
+                <button class="drawer-action-btn stop-btn" id="stop-interview-btn" style="display: none;">
+                  <span>End Interview</span>
+                </button>
+              </div>
+              
+              <!-- Text input box and send btn -->
+              <div class="input-form">
+                <input type="text" id="chat-input-text" placeholder="Type your answer or ask KGChatBot a question..." autocomplete="off">
+                <button class="send-btn" id="send-msg-btn">
+                  <svg viewBox="0 0 24 24" width="20" height="20">
+                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" fill="#fff"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            
+          </div>
+        </section>
+        
+        <!-- QUIZ VIEW (FLASHCARDS & RAPID MCQ) -->
+        <section id="tab-quiz" class="tab-content">
+          <div class="quiz-container">
+            <div class="quiz-tabs">
+              <button class="quiz-tab-btn active" data-quiz-mode="flashcard">Concept Flashcards</button>
+              <button class="quiz-tab-btn" data-quiz-mode="mcq">Rapid-Fire MCQ</button>
+            </div>
+            
+            <!-- FLASHCARD CONTENT -->
+            <div class="quiz-pane active" id="quiz-pane-flashcard">
+              <div class="pane-header">
+                <h3>Select Flashcard Deck</h3>
+                <div class="deck-selector-row">
+                  <button class="deck-btn py-theme active" data-deck="python">Python</button>
+                  <button class="deck-btn c-theme" data-deck="c">C Language</button>
+                  <button class="deck-btn cpp-theme" data-deck="cpp">C++</button>
+                  <button class="deck-btn db-theme" data-deck="database">Databases</button>
+                </div>
+              </div>
+              
+              <div class="flashcard-wrapper">
+                <div class="flashcard" id="flashcard">
+                  <div class="card-inner">
+                    <div class="card-front">
+                      <div class="card-tag" id="card-tag">PYTHON</div>
+                      <p class="card-question" id="card-question">What is the difference between a list and a tuple in Python?</p>
+                      <span class="card-prompt">Tap card to flip and view explanation</span>
+                    </div>
+                    <div class="card-back">
+                      <div class="card-tag" id="card-back-tag">EXPLANATION</div>
+                      <div class="card-answer-scroll">
+                        <div class="card-answer" id="card-answer">
+                          Lists are **mutable** (can be changed after creation), written with square brackets `[]`.
+                          Tuples are **immutable** (cannot be changed after creation), written with parentheses `()`.
+                          Tuples are generally faster and safer for read-only data.
+                        </div>
+                      </div>
+                      <div class="card-eval-buttons">
+                        <button class="eval-btn eval-red" id="card-fail-btn">Need Practice</button>
+                        <button class="eval-btn eval-green" id="card-pass-btn">Got It Right</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="deck-controls">
+                  <button class="control-btn" id="prev-card-btn">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z" fill="currentColor"/></svg> Back
+                  </button>
+                  <span class="deck-progress" id="deck-progress-text">Card 1 of 10</span>
+                  <button class="control-btn" id="next-card-btn">
+                    Next <svg viewBox="0 0 24 24" width="20" height="20"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" fill="currentColor"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            
+            <!-- MCQ CONTENT -->
+            <div class="quiz-pane" id="quiz-pane-mcq">
+              <div class="pane-header">
+                <h3>Select MCQ Subject</h3>
+                <div class="deck-selector-row">
+                  <button class="deck-btn py-theme active" data-mcq-subject="python">Python</button>
+                  <button class="deck-btn c-theme" data-mcq-subject="c">C Language</button>
+                  <button class="deck-btn cpp-theme" data-mcq-subject="cpp">C++</button>
+                  <button class="deck-btn db-theme" data-mcq-subject="database">Databases</button>
+                </div>
+              </div>
+              
+              <div class="mcq-card-container">
+                <div class="mcq-stats">
+                  <span id="mcq-score-tracking">Score: 0 / 0</span>
+                  <span id="mcq-progress-tracking">Question 1 / 10</span>
+                </div>
+                
+                <div class="mcq-card">
+                  <h4 class="mcq-question" id="mcq-question">Which of the following database concepts guarantees that database transactions are processed reliably?</h4>
+                  <div class="mcq-options" id="mcq-options">
+                    <button class="mcq-option" data-idx="0">A. ACID Properties</button>
+                    <button class="mcq-option" data-idx="1">B. CAP Theorem</button>
+                    <button class="mcq-option" data-idx="2">C. Database Sharding</button>
+                    <button class="mcq-option" data-idx="3">D. Normalization</button>
+                  </div>
+                  <div class="mcq-feedback" id="mcq-feedback" style="display: none;">
+                    <p class="feedback-text" id="mcq-feedback-text"></p>
+                    <button class="primary-btn" id="mcq-next-btn">Continue</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </section>
+        
+        <!-- STUDY HUB VIEW -->
+        <section id="tab-study-hub" class="tab-content">
+          <div class="study-hub-grid">
+            <div class="dash-card topic-overview-card py-theme">
+              <div class="topic-header">
+                <h3>Python Core Guide</h3>
+                <span class="badge py-theme">10 Subtopics</span>
+              </div>
+              <p>Key areas: OOPs in Python, Decorators, Generators, GIL (Global Interpreter Lock), List Comprehensions, Memory Management, Dunder Methods, Multithreading vs Multiprocessing.</p>
+              <div class="topic-links">
+                <button class="study-btn" data-study-topic="python_oops">OOPs Concepts</button>
+                <button class="study-btn" data-study-topic="python_mem">Memory Management</button>
+                <button class="study-btn" data-study-topic="python_gil">Understanding the GIL</button>
+              </div>
+            </div>
+            
+            <div class="dash-card topic-overview-card c-theme">
+              <div class="topic-header">
+                <h3>C programming Core Guide</h3>
+                <span class="badge c-theme">8 Subtopics</span>
+              </div>
+              <p>Key areas: Pointers & Pointer Arithmetic, Dynamic Memory Allocation (malloc, calloc, realloc, free), Structure Padding, Storage Classes, Macros, Bitwise Operations.</p>
+              <div class="topic-links">
+                <button class="study-btn" data-study-topic="c_pointers">Pointers in Depth</button>
+                <button class="study-btn" data-study-topic="c_memory">Dynamic Memory</button>
+                <button class="study-btn" data-study-topic="c_padding">Struct Padding & Alignment</button>
+              </div>
+            </div>
+            
+            <div class="dash-card topic-overview-card cpp-theme">
+              <div class="topic-header">
+                <h3>C++ Object-Oriented STL</h3>
+                <span class="badge cpp-theme">9 Subtopics</span>
+              </div>
+              <p>Key areas: Object-Oriented principles, Virtual Functions & Polymorphism, Standard Template Library (STL Containers, Iterators, Algorithms), Templates, Smart Pointers, RAII.</p>
+              <div class="topic-links">
+                <button class="study-btn" data-study-topic="cpp_virtual">Virtual Functions</button>
+                <button class="study-btn" data-study-topic="cpp_smart_pointers">Smart Pointers</button>
+                <button class="study-btn" data-study-topic="cpp_stl">STL Mastery</button>
+              </div>
+            </div>
+            
+            <div class="dash-card topic-overview-card db-theme">
+              <div class="topic-header">
+                <h3>Database & SQL Systems</h3>
+                <span class="badge db-theme">8 Subtopics</span>
+              </div>
+              <p>Key areas: SQL Joins, Indexing (B-Trees, Hash indexes), Database Normalization (1NF to BCNF), Transaction Isolation Levels, ACID properties, NoSQL vs SQL, CAP Theorem.</p>
+              <div class="topic-links">
+                <button class="study-btn" data-study-topic="db_joins">Joins & Queries</button>
+                <button class="study-btn" data-study-topic="db_indexing">Indexing & Tuning</button>
+                <button class="study-btn" data-study-topic="db_normalization">Normalization</button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Concept modal overlay -->
+          <div class="study-modal-overlay" id="study-modal" style="display: none;">
+            <div class="study-modal-card">
+              <div class="modal-header">
+                <h3 id="study-modal-title">Python Decorators</h3>
+                <button class="close-modal-btn" id="close-study-modal-btn">&times;</button>
+              </div>
+              <div class="modal-body" id="study-modal-body">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- SETTINGS VIEW -->
+        <section id="tab-settings" class="tab-content">
+          <div class="settings-container">
+            
+            <!-- Gemini Settings Box -->
+            <div class="dash-card settings-card">
+              <h3>Gemini API Configuration</h3>
+              <p class="settings-desc">KGChatBot integrates with the Gemini API to provide open-ended evaluations, detailed coding analysis, and a conversation flow tailored to your specific answers.</p>
+              
+              <div class="api-key-input-row">
+                <div class="input-field-group width-70">
+                  <label for="gemini-key">Gemini API Key</label>
+                  <input type="password" id="gemini-key" placeholder="Enter AI Studio API Key (AIzaSy...)">
+                </div>
+                <div class="button-row-align">
+                  <button class="primary-btn" id="save-key-btn">Save Key</button>
+                  <button class="secondary-btn" id="test-key-btn">Test Key</button>
+                </div>
+              </div>
+              
+              <div class="api-instructions">
+                <h4>How to get a free API Key:</h4>
+                <ol>
+                  <li>Go to <a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer">Google AI Studio</a>.</li>
+                  <li>Log in with your Google account.</li>
+                  <li>Click on <strong>"Get API Key"</strong> in the top left corner.</li>
+                  <li>Create a new API Key and paste it into the field above.</li>
+                  <li>Your key is stored <strong>locally in your browser</strong> and is never sent to any external server other than the official Google Gemini API endpoint.</li>
+                </ol>
+              </div>
+            </div>
+            
+            <!-- App Data Settings -->
+            <div class="dash-card settings-card">
+              <h3>Reset & Clear Progress</h3>
+              <p class="settings-desc">Need to restart your preparation? You can wipe your practice history, quiz records, levels, and scores here. This action is irreversible.</p>
+              <button class="danger-btn" id="reset-data-btn">Reset All Progress Data</button>
+            </div>
+            
+          </div>
+        </section>
+        
+      </div>
+    </main>
+    
+  </div>
+  
+  <!-- PrismJS syntax highlighter scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+  
+  <!-- App JavaScript Modules -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
